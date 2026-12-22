@@ -6,7 +6,7 @@
 <div align="center">
   <img src="docs/assets/vaelor-logo.png" alt="Vaelor Logo" width="120" />
   <h1>Vaelor</h1>
-  <p>End-to-end Android authentication built with Kotlin, Jetpack Compose, Material 3, and MVVM.</p>
+  <p>A native Android authentication app built with <strong>Kotlin</strong>, <strong>Jetpack Compose</strong>, <strong>Material 3</strong>, and <strong>MVVM</strong>.</p>
 </div>
 
 ## Product Preview (User Journey)
