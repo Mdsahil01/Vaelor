@@ -7,11 +7,14 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.mdsahil.vaelor.ui.HomeScreen
+import com.mdsahil.vaelor.ui.LoginScreen
 import com.mdsahil.vaelor.ui.theme.VaelorTheme
+import com.mdsahil.vaelor.viewmodel.LoginViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -19,29 +22,28 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             VaelorTheme {
+                val loginViewModel: LoginViewModel = viewModel()
+                val uiState by loginViewModel.uiState.collectAsState()
+
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                    if (uiState.isLoginSuccess) {
+                        HomeScreen(
+                            email = uiState.email,
+                            onLogoutClick = loginViewModel::onLogout,
+                            modifier = Modifier.padding(innerPadding)
+                        )
+                    } else {
+                        LoginScreen(
+                            uiState = uiState,
+                            onEmailChange = loginViewModel::onEmailChange,
+                            onPasswordChange = loginViewModel::onPasswordChange,
+                            onTogglePasswordVisibility = loginViewModel::onTogglePasswordVisibility,
+                            onLoginClick = loginViewModel::onLoginClick,
+                            modifier = Modifier.padding(innerPadding)
+                        )
+                    }
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    VaelorTheme {
-        Greeting("Android")
     }
 }

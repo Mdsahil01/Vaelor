@@ -53,9 +53,9 @@ com.mdsahil.vaelor
 ## Development Roadmap
 Progress is tracked via GitHub Issues:
 - [x] **#1** Project Foundation & MVVM Package Structure
-- [ ] **#2** Define `LoginUiState`
-- [ ] **#3** Login Brain (`LoginViewModel`)
-- [ ] **#4** Compose UI (`LoginScreen`, `HomeScreen`, `MainActivity`)
+- [x] **#2** Define `LoginUiState`
+- [x] **#3** Login Brain (`LoginViewModel`)
+- [x] **#4** Compose UI (`LoginScreen`, `HomeScreen`, `MainActivity`)
 - [ ] **#5** Data Layer Abstraction (`AuthRepository`)
 - [ ] **#6** Real Backend (Ktor) & Session Persistence (DataStore)
 
