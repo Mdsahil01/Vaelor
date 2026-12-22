@@ -1,0 +1,62 @@
+# Vaelor
+
+**Vaelor** is a native Android authentication app built with **Kotlin**, **Jetpack Compose**, **Material 3**, and **MVVM**. It demonstrates a clean, end-to-end login architecture—from unidirectional UI state management and client-side validation to backend JWT authentication and local session persistence.
+
+## Features
+- **Login & Sign-Up Flow** — Email/password validation, password visibility toggle, loading states, and inline error feedback.
+- **Unidirectional Data Flow (UDF)** — Strict separation between Compose UI, `ViewModel` state (`StateFlow`), and the data layer.
+- **Session Handling** *(planned)* — JWT token storage with Jetpack DataStore for persistent sign-in across app restarts.
+- **Protected Home Screen** — Authenticated view with clean sign-out state reset.
+
+## Architecture
+
+Vaelor follows the **MVVM** pattern using the **Backing Property** convention (`_uiState` private mutable / `uiState` public read-only):
+
+```text
+[View: LoginScreen]  <--reads State--  [ViewModel: LoginViewModel]  <--calls--  [Model: AuthRepository / Ktor]
+        |                                          ^                                       |
+   user taps/types                         updates LoginUiState                      returns JWT / Error
+```
+
+### Project Structure
+```text
+com.mdsahil.vaelor
+├── ui/         # Jetpack Compose screens & Material 3 components
+├── viewmodel/  # State classes (UiState) & ViewModels
+├── data/       # Repositories, API models & local persistence
+└── core/       # Shared utilities, validation helpers & constants
+```
+
+## Tech Stack
+- **Language:** Kotlin
+- **UI:** Jetpack Compose, Material 3
+- **State & Lifecycle:** `ViewModel`, `StateFlow`, `lifecycle-viewmodel-compose`, Coroutines
+- **Upcoming:** Ktor Client/Server (JWT Auth), Jetpack DataStore
+
+## Getting Started
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/Mdsahil01/Vaelor.git
+   ```
+2. Open the project in **Android Studio**.
+3. Let Gradle sync, then run the `app` configuration on an Android device (USB debugging) or emulator.
+
+## Development Roadmap
+Progress is tracked via GitHub Issues:
+- [x] **#1** Project Foundation & MVVM Package Structure
+- [ ] **#2** Define `LoginUiState`
+- [ ] **#3** Login Brain (`LoginViewModel`)
+- [ ] **#4** Compose UI (`LoginScreen`, `HomeScreen`, `MainActivity`)
+- [ ] **#5** Data Layer Abstraction (`AuthRepository`)
+- [ ] **#6** Real Backend (Ktor) & Session Persistence (DataStore)
+
+---
+
+## Author
+
+**Mohammed Sahil**  
+Android Developer · Building with Kotlin, Jetpack Compose & MVVM
+- GitHub: [@Mdsahil01](https://github.com/Mdsahil01)
+- LinkedIn: [linkedin.com/in/mdsahil01](https://linkedin.com/in/mdsahil01)
+
+*If you found this architecture walkthrough useful, feel free to star the repository.*
