@@ -2,6 +2,20 @@
 
 **Vaelor** is a native Android authentication app built with **Kotlin**, **Jetpack Compose**, **Material 3**, and **MVVM**. It demonstrates a clean, end-to-end login architecture—from unidirectional UI state management and client-side validation to backend JWT authentication and local session persistence.
 
+
+<div align="center">
+  <img src="docs/assets/vaelor-logo.png" alt="Vaelor Logo" width="120" />
+  <h1>Vaelor</h1>
+  <p>End-to-end Android authentication built with Kotlin, Jetpack Compose, Material 3, and MVVM.</p>
+</div>
+
+## Product Preview (User Journey)
+
+<p align="center">
+  <img src="docs/assets/vaelor-user-journey.png" alt="Vaelor Secure Authentication Flow: Create Account, Login, and Authenticated Home Dashboard" width="100%" />
+</p>
+
+
 ## Features
 - **Login & Sign-Up Flow** — Email/password validation, password visibility toggle, loading states, and inline error feedback.
 - **Unidirectional Data Flow (UDF)** — Strict separation between Compose UI, `ViewModel` state (`StateFlow`), and the data layer.
