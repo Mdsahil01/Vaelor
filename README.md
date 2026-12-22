@@ -10,6 +10,21 @@
   <img src="docs/assets/vaelor-user-journey.png" alt="Vaelor Secure Authentication Flow: Create Account, Login, and Authenticated Home Dashboard" width="100%" />
 </p>
 
+## App Screenshots
+
+<table align="center">
+  <tr>
+    <td align="center"><strong>Splash Screen</strong></td>
+    <td align="center"><strong>Login Screen</strong></td>
+    <td align="center"><strong>Home Screen</strong></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/splash-screen.jpg" width="240" alt="Vaelor Dark Splash Screen" /></td>
+    <td><img src="docs/screenshots/login-screen.jpg" width="240" alt="Vaelor Login Screen" /></td>
+    <td><img src="docs/screenshots/home-screen.jpg" width="240" alt="Vaelor Home Screen" /></td>
+  </tr>
+</table>
+
 
 ## Features
 - **Login & Sign-Up Flow** — Email/password validation, password visibility toggle, loading states, and inline error feedback.
