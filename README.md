@@ -1,8 +1,3 @@
-# Vaelor
-
-**Vaelor** is a native Android authentication app built with **Kotlin**, **Jetpack Compose**, **Material 3**, and **MVVM**. It demonstrates a clean, end-to-end login architecture—from unidirectional UI state management and client-side validation to backend JWT authentication and local session persistence.
-
-
 <div align="center">
   <img src="docs/assets/vaelor-logo.png" alt="Vaelor Logo" width="120" />
   <h1>Vaelor</h1>
