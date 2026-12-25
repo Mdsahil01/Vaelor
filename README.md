@@ -28,7 +28,7 @@
 
 ## Features
 - **Login & Sign-Up Flow** — Email/password validation, password visibility toggle, loading states, and inline error feedback.
-- **Unidirectional Data Flow (UDF)** — Strict separation between Compose UI, `ViewModel` state (`StateFlow`), and the data layer.
+- **Unidirectional Data Flow (UDF)** — Strict separation between Compose UI, `ViewModel` state (`StateFlow`), and the data layer (`AuthRepository`).
 - **Session Handling** *(planned)* — JWT token storage with Jetpack DataStore for persistent sign-in across app restarts.
 - **Protected Home Screen** — Authenticated view with clean sign-out state reset.
 
@@ -37,9 +37,7 @@
 Vaelor follows the **MVVM** pattern using the **Backing Property** convention (`_uiState` private mutable / `uiState` public read-only):
 
 ```text
-[View: LoginScreen]  <--reads State--  [ViewModel: LoginViewModel]  <--calls--  [Model: AuthRepository / Ktor]
-        |                                          ^                                       |
-   user taps/types                         updates LoginUiState                      returns JWT / Error
+[LoginScreen]  -->  [LoginViewModel (StateFlow)]  -->  [AuthRepository (FakeAuthRepository)]
 ```
 
 ### Project Structure
@@ -47,7 +45,9 @@ Vaelor follows the **MVVM** pattern using the **Backing Property** convention (`
 com.mdsahil.vaelor
 ├── ui/         # Jetpack Compose screens & Material 3 components
 ├── viewmodel/  # State classes (UiState) & ViewModels
-├── data/       # Repositories, API models & local persistence
+├── data/       # Repositories & data sources
+│   ├── AuthRepository.kt      # Authentication contract interface
+│   └── FakeAuthRepository.kt  # Temporary implementation simulating network delay & credential check
 └── core/       # Shared utilities, validation helpers & constants
 ```
 
@@ -71,7 +71,7 @@ Progress is tracked via GitHub Issues:
 - [x] **#2** Define `LoginUiState`
 - [x] **#3** Login Brain (`LoginViewModel`)
 - [x] **#4** Compose UI (`LoginScreen`, `HomeScreen`, `MainActivity`)
-- [ ] **#5** Data Layer Abstraction (`AuthRepository`)
+- [x] **#5** Data Layer Abstraction (`AuthRepository`)
 - [ ] **#6** Real Backend (Ktor) & Session Persistence (DataStore)
 
 ---
