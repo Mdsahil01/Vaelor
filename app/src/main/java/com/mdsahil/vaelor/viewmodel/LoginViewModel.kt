@@ -2,6 +2,8 @@ package com.mdsahil.vaelor.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.mdsahil.vaelor.data.AuthRepository
+import com.mdsahil.vaelor.data.FakeAuthRepository
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -9,7 +11,9 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-class LoginViewModel : ViewModel() {
+class LoginViewModel(
+    private val authRepository: AuthRepository = FakeAuthRepository()
+) : ViewModel() {
 
     private val _uiState = MutableStateFlow(LoginUiState())
     val uiState: StateFlow<LoginUiState> = _uiState.asStateFlow()
@@ -48,15 +52,28 @@ class LoginViewModel : ViewModel() {
 
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, generalError = null) }
-            delay(1500)
 
-            if (currentState.email == "test@vaelor.com" && currentState.password == "123456") {
-                _uiState.update { it.copy(isLoading = false, isLoginSuccess = true) }
-            } else {
-                _uiState.update {
-                    it.copy(isLoading = false, generalError = "Invalid email or password")
+            val result = authRepository.login(
+                email = currentState.email,
+                password  = currentState.password
+            )
+            result.fold(
+                onSuccess = {
+                    _uiState.update { it.copy(isLoading = false, isLoginSuccess = true) }
+                },
+                onFailure = { error ->
+                    _uiState.update {
+                        it.copy(
+                            isLoading = false,
+                            generalError = error.message ?: "Login failed"
+                        )
+                    }
+
                 }
-            }
+            )
+
+
+
         }
     }
 
